@@ -10,6 +10,11 @@ updates:
       npm:
         patterns: ['*']
         update-types: [minor, patch]
+    ignore:
+      # Hold TypeScript 7: typescript-eslint supports it only through the
+      # @typescript/native peer (>=7.1), so #5 failed npm ci (Adam 2026-12-06).
+      - dependency-name: typescript
+        update-types: [version-update:semver-major]
   - package-ecosystem: github-actions
     directory: /
     schedule:
